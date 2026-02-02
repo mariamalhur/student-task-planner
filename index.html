@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Task Planner</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Student Task Planner</h1>
+      <p class="subtitle">Add tasks, prioritize, filter, and track your progress.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- A) Task Input Form -->
+    <section class="card" aria-labelledby="add-task-title">
+      <h2 id="add-task-title">Add a New Task</h2>
+
+      <form id="taskForm" class="task-form">
+        <div class="field">
+          <label for="taskTitle">Task Title <span class="req">*</span></label>
+          <input
+            id="taskTitle"
+            name="taskTitle"
+            type="text"
+            placeholder="e.g., Finish lab report"
+            maxlength="60"
+            required
+          />
+          <small class="hint">Max 60 characters.</small>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="taskPriority">Priority</label>
+            <select id="taskPriority" name="taskPriority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="taskDue">Due Date</label>
+            <input id="taskDue" name="taskDue" type="date" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="taskCourse">Course (optional)</label>
+            <input
+              id="taskCourse"
+              name="taskCourse"
+              type="text"
+              placeholder="e.g., CSBP319"
+              maxlength="12"
+            />
+          </div>
+
+          <div class="field">
+            <label for="taskTags">Tags (comma-separated)</label>
+            <input
+              id="taskTags"
+              name="taskTags"
+              type="text"
+              placeholder="e.g., homework, coding, reading"
+              maxlength="60"
+            />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn primary">Add Task</button>
+          <button type="button" id="resetBtn" class="btn">Reset</button>
+        </div>
+
+        <p id="formError" class="error" role="alert" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- B) Controls: Search / Filter / Sort -->
+    <section class="card" aria-labelledby="controls-title">
+      <h2 id="controls-title">Controls</h2>
+
+      <div class="controls">
+        <div class="field">
+          <label for="searchInput">Search</label>
+          <input id="searchInput" type="search" placeholder="Search by title/course/tag..." />
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label for="statusFilter">Status</label>
+            <select id="statusFilter">
+              <option value="all" selected>All</option>
+              <option value="active">Active</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="priorityFilter">Priority</label>
+            <select id="priorityFilter">
+              <option value="all" selected>All</option>
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="sortBy">Sort By</label>
+            <select id="sortBy">
+              <option value="created_desc" selected>Newest</option>
+              <option value="created_asc">Oldest</option>
+              <option value="due_asc">Due Date (Soonest)</option>
+              <option value="due_desc">Due Date (Latest)</option>
+              <option value="priority_desc">Priority (High â†’ Low)</option>
+              <option value="priority_asc">Priority (Low â†’ High)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" id="clearCompletedBtn" class="btn danger">Clear Completed</button>
+          <button type="button" id="clearAllBtn" class="btn danger">Clear All</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- C) Summary + Task List -->
+    <section class="card" aria-labelledby="tasks-title">
+      <div class="tasks-header">
+        <h2 id="tasks-title">Your Tasks</h2>
+        <div class="summary" aria-live="polite">
+          <span id="totalCount">0</span> total â€¢
+          <span id="activeCount">0</span> active â€¢
+          <span id="completedCount">0</span> completed
+        </div>
+      </div>
+
+      <ul id="taskList" class="task-list" aria-label="Task list"></ul>
+
+      <p id="emptyState" class="empty-state">No tasks yet. Add your first task above </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>Lab: HTML + CSS + JS â€¢ Student Task Planner</small>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
